@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ร้านอาหารตามสั่ง</title>
+    <link rel="stylesheet" href="sty.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header>
+      <div>
+        <a href="restaurant.html">
+        <img class="logo2" src="img/logo2-removebg-preview.png" alt="">
+        </a>
+      </div>
+
+        <img class="logo" src="img/logo.png" alt="">
+
+      <div>
+        <button class="logout" onclick="logout()" id="logout">
+        <img class="profile" src="img/profile-picture.png" alt="">
+        </button>
+      </div>
+        
+    </header>
+    <div class="main">
+      <div>
+        <div class="ButtonFoodDrink">
+          <p>
+            <button  onclick="Food()" id="Food">🍽️</button>
+          </p>
+          <p>
+            <button onclick="Drink()" id="Drink">🥛</button>
+          </p>
+          <p>
+            <button onclick="ice()" id="ice">🍨</button>
+          </p>
+          <p>
+            <button id="openBtn">🧾</button>
+          </p>
+        </div>
+      </div>
+      <div class="container" id="menuContainer">
+        <h2>สั่งอาหาร</h2>
+
+        <label for="menu">เมนูอาหาร</label>
+        <select id="menu">
+          <option value="-">ว่างเปล่า</option>
+          <option value="กะเพรา">กะเพรา</option>
+          <option value="ผัดพริกแกง">ผัดพริกแกง</option>
+          <option value="ทอดกะเทียม">ทอดกะเทียม</option>
+          <option value="ข้าวผัด">ข้าวผัด</option>
+          <option value="ผัดซีอิ๊ว">ผัดซีอิ๊ว</option>
+          <option value="สุกี้">สุกี้</option>
+          <option value="ผัดผัก">ผัดผัก</option>
+          <option value="ผัดเผ็ด">ผัดเผ็ด</option>
+
+        </select>
+
+        <label for="meat">เลือกเนื้อ</label>
+        <select id="meat">
+          <option value="-">ว่างเปล่า</option>
+          <option value="หมูชิ้น">หมูชิ้น</option>
+          <option value="หมูสับ">หมูสับ</option>
+          <option value="หมูกรอบ">หมูกรอบ</option>
+          <option value="ไก่">ไก่</option>
+          <option value="กุ้ง">กุ้ง</option>
+          <option value="ปลาหมึก">ปลาหมึก</option>
+          <option value="เนื้อวัว">เนื้อวัว</option>
+          <option value="รวมมิตรทะเล">รวมมิตรทะเล</option>
+
+        </select>
+
+        <label for="egg">เพิ่มไข่</label>
+        <select id="egg">
+          <option value="-">ว่างเปล่า</option>
+          <option value="ไม่ใส่ไข่">ไม่ใส่ไข่</option>
+          <option value="ไข่ดาว">ไข่ดาว</option>
+          <option value="ไข่เจียว">ไข่เจียว</option>
+          <option value="ไข่เยี่ยวม้า">ไข่เยี่ยวม้า</option>
+        </select>
+        <label for="number">
+          จำนวน
+          <div>
+            <input type="number" id="amount" value="0" min="0" />
+          </div>
+        </label>
+
+        <label for="">
+          รับอาหารที่โต๊ะหมายเลข
+          <select id="tableNumber">
+            <option value="-">ว่างเปล่า</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+        </label>
+        
+        <label for="Price">
+          ราคาอาหาร
+          <div>
+            <input type="text" id="Price" value="0" min="0"/>
+          </div>
+        </label>
+        <label for=""></label>
+        <label for="Order">
+          สั่งอาหารกลับบ้าน
+          <div>
+            <input type="checkbox" id="Order" value="" />
+          </div>
+        </label>
+        <label for="append">
+          รายละเอียดเพิ่มเติม
+          <div>
+            <textarea type="massage" id="append"></textarea>
+          </div>
+        </label>
+      </div>
+      <div class="container" id="drink" style="display: none">
+  <h2>สั่งเครื่องดื่ม</h2>
+  <div class="drink-row">
+    <div class="drink-item">
+      <div>
+      <img src="img/น้ำเปล่า-removebg-preview.png">
+     </div>
+      <p class="drink-price">น้ำเปล่า</p>
+      <p class="drink-price">10 บาท</p>
+      <label for="number">
+          จำนวน
+          <div>
+            <input class="drink-num" type="number" placeholder="โปรดระบุจำนวน" id="amount-drink1" value="" min="1" />
+          </div>
+        </label>
+        <label for="">
+    </div>
+    <div class="drink-item">
+      <div>
+      <img src="img/เป๊ปซี่-removebg-preview.png">
+      </div>
+      <p class="drink-price">เป๊ปซี่</p>
+      <p class="drink-price">15 บาท</p>
+      <label for="number">
+          จำนวน
+          <div>
+            <input class="drink-num" type="number" placeholder="โปรดระบุจำนวน" id="amount-drink2" value="" min="1" />
+          </div>
+        </label>
+        <label for="">
+    </div>
+    <div class="drink-item">
+      <div>
+      <img src="img/โค้ก-removebg-preview.png"  >
+      </div>
+      <p  class="drink-price">โค้ก</p>
+      <p  class="drink-price">15 บาท</p>
+      <label for="number">
+          จำนวน
+          <div>
+            <input class="drink-num" type="number" placeholder="โปรดระบุจำนวน" id="amount-drink3" value="" min="1" />
+          </div>
+        </label>
+        <label for="">
+    </div>
+    <div class="drink-item">
+      <div>
+      <img src="img/ชานม-removebg-preview.png">
+      </div>
+      <p  class="drink-price">ชานม</p>
+      <p  class="drink-price">20 บาท</p>
+      <label for="number">
+          จำนวน
+          <div>
+            <input class="drink-num" type="number" placeholder="โปรดระบุจำนวน" id="amount-drink4" value="" min="1" />
+          </div>
+        </label>
+        <label for="">
+    </div>
+    <div class="drink-item">
+      <div>
+      <img src="img/โกโก้-removebg-preview.png">
+      </div>
+      <p  class="drink-price">โกโก้</p>
+      <p  class="drink-price">20 บาท</p>
+      <label for="number">
+          จำนวน
+          <div>
+            <input class="drink-num" type="number" placeholder="โปรดระบุจำนวน" id="amount-drink5" value="" min="1" />
+          </div>
+        </label>
+        <label for="">
+    </div>
+    <div class="drink-item">
+      <div>
+      <img src="img/นมชมพู-removebg-preview.png">
+      </div>
+      <p  class="drink-price">นมชมพู</p>
+      <p  class="drink-price">20 บาท</p>
+      <label for="number">
+          จำนวน
+          <div>
+            <input class="drink-num" type="number" placeholder="โปรดระบุจำนวน" id="amount-drink6" value="" min="1" />
+          </div>
+        </label>
+        <label for="">
+    </div>
+  </div>
+</div>
+
+
+
+
+ <!-- //น้ำแข็งใส -->
+<div class="container" id="Ice" style="display: none;">
+  <h2>น้ำแข็งใส</h2>
+        <label for="water-ice">เลือกน้ำหวาน</label>
+        <select id="water-ice">
+          <option value="-">ว่างเปล่า</option>
+          <option value="น้ำแดง">น้ำแดง</option>
+          <option value="น้ำเขียว">น้ำเขียว</option>
+          <option value="น้ำเชื่อม">น้ำเชื่อม</option>
+          <option value="น้ำกะทิ">น้ำกะทิ</option>
+        </select>
+        <label for="top1">ท๊อปปิ้ง1</label>
+        <select id="top1">
+          <option value="-">ว่างเปล่า</option>
+          <option value="เผือก">เผือก</option>
+          <option value="มัน">มัน</option>
+          <option value="ลูกชิด">ลูกชิด</option>
+          <option value="เฉาก๊วย">เฉาก๊วย</option>
+        </select>
+        <label for="top2">ท๊อปปิ้ง2</label>
+        <select id="top2">
+          <option value="-">ว่างเปล่า</option>
+          <option value="เผือก">เผือก</option>
+          <option value="มัน">มัน</option>
+          <option value="ลูกชิด">ลูกชิด</option>
+          <option value="เฉาก๊วย">เฉาก๊วย</option>
+        </select>
+        <label for="top3">ท๊อปปิ้ง3</label>
+        <select id="top3">
+          <option value="-">ว่างเปล่า</option>
+          <option value="เผือก">เผือก</option>
+          <option value="มัน">มัน</option>
+          <option value="ลูกชิด">ลูกชิด</option>
+          <option value="เฉาก๊วย">เฉาก๊วย</option>
+        </select>
+        <label for="number-ice">
+          จำนวน
+          <div>
+            <input type="number" id="amount-ice" value="" min="1" />
+          </div>
+        </label>
+        <label for="tableice">
+          รับอาหารที่โต๊ะหมายเลข
+          <select id="tableice">
+            <option value="-">ว่างเปล่า</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+        </label>
+        <label for="Price-ice">
+          ราคาอาหาร
+          <div>
+            <input type="text" id="Price-ice" value="" />
+          </div>
+        </label>
+        <label for="Order-ice">
+          สั่งอาหารกลับบ้าน
+          <div>
+            <input type="checkbox" id="Order-ice" value="" />
+          </div>
+        </label>
+        <label for="append-ice">
+          รายละเอียดเพิ่มเติม
+          <div>
+            <textarea type="massage-ice" id="append-ice"></textarea>
+          </div>
+        </label>
+        <!--การจดออร์เดอร์ -->
+</div>
+<div class="Addbill" id="Addbill">
+  <button id="addBtn">เพิ่มรายการอาหาร/เครื่องดื่ม</button>
+  <div class="order-list" id="orderList">
+    <h3>🧾 รายการสั่งอาหาร/เครื่องดื่ม</h3>
+    <div class="box1">
+    <div id="orders"></div>
+    </div>
+  </div>
+  <button id="billBtn">จดออร์เดอร์อาหาร</button>
+</div>
+<div class="Addbill" style="display: none;" id="Addbill2">
+  <button id="addIceBtn">เพิ่มรายการของหวาน</button>
+  <div class="order-list" id="orderList">
+    <h3>🧾 รายการของหวาน</h3>
+    <div class="box2">
+    <div id="iceorders"></div>
+    </div>
+  </div>
+  <button id="billsweet">จดออร์เดอร์ของหวาน</button>
+</div>
+<div class="logout01" id="logout01" style="display: none;">
+    <div class="model-out"></div>
+    <div class="model-pageout">
+      <h1>ยืนยันการออกจากระบบ</h1>
+      <div class="out-c">
+        <button class="yeser" onclick="confirmLogout()">
+        Confirm
+        </button>
+        <button class="nover" onclick="cancelLogout()">
+        Cancel
+        </button>
+      </div>
+    </div>
+</div>
+  <!-- Modal -->
+  <div id="myModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>รายการออร์ทั้งหมด</h2>
+      <div id="Allprice">ยอดรวมทั้งหมด: 0 บาท</div>
+      <div id="OrderAll">
+
+      </div>
+      
+    </div>
+  </div>
+  </body><script src="scr.js"></script>
+</html>
